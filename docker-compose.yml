@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: cmu_tour_postgres
+    environment:
+      POSTGRES_USER: cmu_tour
+      POSTGRES_PASSWORD: cmu_tour_pass
+      POSTGRES_DB: cmu_tour_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cmu_tour"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+
